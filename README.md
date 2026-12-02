@@ -54,9 +54,9 @@ conda env create -f workflow/envs/environment.yaml -n your_env_name
 
 In order to run the pipeline on SLURM cluster, you need to create a "profile" file contains information about the resources and other snakemake commands. The profile should be in the folllowing folder: $HOME/.config/snakemake/name_of_profile. You can name the profile the way you want but will need to use that name to run the pipeline. More information [here](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles).  
 
-Now, if you need to run the pipeline on a SLURM based cluster (recommended) or on a local computer, follow the according section.
+Now, if you need to run the pipeline on a SLURM-based cluster (recommended) or on a local computer, follow the corresponding section.
 
-The file used already exist in the **/workflow/profile/** directory. 
+The file used already exists in the **/workflow/profile/** directory. 
 
 
 ```
@@ -64,7 +64,7 @@ mkdir $HOME/.config/snakemake/name_of_profile
 cp workflow/profile/config_slurm.yaml $HOME/.config/snakemake/name_of_profile/config.yaml
 ```
 
-You can change the profile file according to your preferences. 
+You need to change the profile account value and can update other parameters as you want. 
 
 
 ### Running the pipeline
@@ -84,14 +84,14 @@ conda activate your_env_name
 #### Generate intermediate files for the pipeline
 
 For the first part of the pipeline, this command will download the metadata for each ENA ID in the **ENA_ID_get_gvcf** config.  
-Note: the tables will be removed if you run again the pipeline (in order to avoid conflict) but you can find them in the **results/tables_get_gvcf** folder as long as you didn't run it again.
+Note: the tables will be removed if you run the pipeline again (in order to avoid conflict) but you can find them in the **results/tables_get_gvcf** folder as long as you didn't run it again.
 
 ```
 python generate_tables.py get_gvcf
 ```
 
 For the second part of the pipeline, this command will also download the metadata for each ENA ID in the **ENA_ID_merge_gvcf** config.  
-Note: the tables will be removed if you run again the pipeline (in order to avoid conflict) but you can find them in the **results/tables_merge_gvcf** folder as long as you didn't run it again.
+Note: the tables will be removed if you run the pipeline again (in order to avoid conflict) but you can find them in the **results/tables_merge_gvcf** folder as long as you didn't run it again.
 
 
 ```
@@ -100,7 +100,7 @@ python generate_tables.py merge_gvcf
 
 #### Run the pipeline
 
-The pipeline is made in a way to prioritize the jobs strain by strain. Then, for new ENA ID, it will run multiple strains in parallel for this new ID. That way, it prevents from keep in storage too much intermediate files (BAM, SAM, etc). Only final gVCF for each strain is kept for the first part. For the second part, only VCF are kept (filtered, unfiltered, etc) and the input gVCFs. You will get the output in the **results/** folders.
+The pipeline is made in a way to prioritize the jobs strain by strain. Then, for new ENA ID, it will run multiple strains in parallel for this new ID. That way, it prevents too much intermediate files (BAM, SAM, etc) in storage. Only final gVCF for each strain is kept for the first part. For the second part, only VCF are kept (filtered, unfiltered, etc) and the input gVCFs. You will get the output in the **results/** folders.
 
 
 Follow the correct section if you want to run the pipeline on a SLURM HPC cluster (recommended) or on a local computer.   
@@ -114,13 +114,13 @@ To run the first part of the pipeline:
 nohup snakemake -s workflow/Snakefile_get_gvcf --profile name_of_profile &
 ```
 
-To second the first part of the pipeline: 
+To run the first part of the pipeline: 
 ```
 nohup snakemake -s workflow/Snakefile_merge_gvcf --profile name_of_profile &
 ```
 REMEMBER: you need to provide the correct names of the chromosome you want to study in the **config.yaml** file.
 
-If you used the per-chromosome method change **Snakefile_merge_gvcf** to **Snakefile_merge_splitgvcf**
+If you used the per-chromosome method, change **Snakefile_merge_gvcf** to **Snakefile_merge_splitgvcf**
 
 ##### Local computer
 
@@ -129,9 +129,9 @@ To run the first part of the pipeline:
 nohup snakemake -s workflow/Snakefile_get_gvcf --resources mem_mb=64000 --cores 8 &
 ```
 
-To second the first part of the pipeline (resources to changes according to what's possible for you and the requierments of your data): 
+To second the first part of the pipeline (resources to change according to what's possible for you and the requirements of your data): 
 ```
 nohup snakemake -s workflow/Snakefile_merge_gvcf --resources mem_mb=64000 --cores 8 &
 ```
 
-Note: you can change the values for the RAM ad the number of core. You can also create a profile to specify more resources but you'd need to change the script for each rule.
+Note: you can change the values for the RAM and the number of core. You can also create a profile to specify more resources but you'd need to change the script for each rule.
