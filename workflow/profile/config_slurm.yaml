@@ -6,10 +6,10 @@ cluster:
     --ntasks={resources.tasks}
     --nodes=1
     --job-name={resources.jobname}
-    --account=yeast_neutral_model
+    --account={resources.account}
 default-resources:
-  - partition=fast
-  - account=yeast_neutral_model
+  - slurm_partition=fast
+  - account=<your_project_name>
   - mem_mb=100000
   - cpu_per_task=8
 restart-times: 3
@@ -18,3 +18,4 @@ jobs: 10
 keep-going: True
 rerun-incomplete: True
 use-conda: True
+conda-frontend: conda
