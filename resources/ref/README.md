@@ -1,5 +1,5 @@
 # Genome Reference Setup Script
-This script is designed to automate the setup process for a yeast genome reference (**R64-4-1_20230830R64-4-1_20230830**). It downloads the reference genome, extracts the necessary files, and prepares them for use in genomic analysis tools such as GATK, samtools, picard, and bwa.
+This script is designed to automate the setup process for a yeast genome reference (**R64-4-1_20230830**). It downloads the reference genome, extracts the necessary files, and prepares them for use in genomic analysis tools such as GATK, samtools, picard, and bwa.
 
 ## Usage
 Set up the paths: modify the **ref_dir** variable in the script to point to the directory where you want to store the reference files: **ref_dir='/path/to/your/directory/resources'** (must be the **resources** directory for further usage in the pipeline).
